@@ -4,6 +4,9 @@
 package FFSSM;
 
 import java.time.LocalDate;
+import java.util.Set;
+import java.util.HashSet;
+
 
 public class Plongee {
 
@@ -17,18 +20,21 @@ public class Plongee {
 
 	public int duree;
 
+	private Set<Plongeur> participants;
+
 	public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
 		this.lieu = lieu;
 		this.chefDePalanquee = chefDePalanquee;
 		this.date = date;
 		this.profondeur = profondeur;
 		this.duree = duree;
+		this.participants = new HashSet<>();
+
 	}
 
-	public void ajouteParticipant(Plongeur participant) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-	}
+	 public void ajouteParticipant(Plongeur participant) {
+        participants.add(participant);
+    }
 
 	/**
 	 * Détermine si la plongée est conforme. 
@@ -37,8 +43,12 @@ public class Plongee {
 	 * @return vrai si la plongée est conforme
 	 */
 	public boolean estConforme() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-	}
+        for (Plongeur plongeur : participants) {
+            if (!plongeur.licenceActuelle().estValide(date)) {
+                return false;  // Si un plongeur n'a pas de licence valide, la plongée n'est pas conforme
+            }
+        }
+        return true;  // La plongée est conforme si tous les plongeurs ont une licence valide
+    }
 
 }

@@ -1,8 +1,6 @@
-/**
- * @(#) Club.java
- */
 package FFSSM;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import lombok.Getter;
@@ -11,20 +9,23 @@ import lombok.Setter;
 public class Club {
 
     @Getter @Setter
-    public DiplomeDeMoniteur president;
+    private DiplomeDeMoniteur president;
 
     @Getter @Setter
-    public String nom;
+    private String nom;
 
     @Getter @Setter
-    public String adresse;
+    private String adresse;
 
     @Getter @Setter
-    public String telephone;
+    private String telephone;
+
+    private Set<Plongee> plongees;  // Liste des plongées organisées par ce club
 
     public Club(DiplomeDeMoniteur president, String nom) {
         this.president = president;
         this.nom = nom;
+        this.plongees = new HashSet<>();
     }
 
     /**
@@ -34,8 +35,13 @@ public class Club {
      * @return l'ensemble des plongées non conformes
      */
     public Set<Plongee> plongeesNonConformes() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        Set<Plongee> nonConformes = new HashSet<>();
+        for (Plongee plongée : plongees) {
+            if (!plongée.estConforme()) {
+                nonConformes.add(plongée);
+            }
+        }
+        return nonConformes;
     }
 
     /**
@@ -43,10 +49,8 @@ public class Club {
      * @param p la nouvelle plongée
      */
     public void organisePlongee(Plongee p) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        plongees.add(p);  // Ajouter la plongée à la liste des plongées du club
     }
-
 
     @Override
     public String toString() {
